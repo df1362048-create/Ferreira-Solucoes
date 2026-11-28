@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ferreira Soluções: criação de sites modernos e soluções digitais para empresas.">
+  <meta name="description" content="Ferreira Soluções: desenvolvimento de sites modernos e soluções digitais.">
+  <meta name="theme-color" content="#050807">
   <title>Ferreira Soluções | Tecnologia e Inovação</title>
 
   <style>
@@ -15,71 +16,83 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: #050807;
-      color: #ffffff;
-      line-height: 1.6;
-    }
+    html { scroll-behavior: smooth; }
 
     :root {
       --green: #00ff88;
       --dark: #050807;
       --card: #101916;
       --muted: #a5b5ad;
+      --border: #1b3529;
+    }
+
+    body {
+      background: var(--dark);
+      color: white;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+
+    .container {
+      width: 84%;
+      max-width: 1200px;
+      margin: auto;
     }
 
     header {
-      width: 100%;
-      padding: 22px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 7, .96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #183027;
-      background: #080e0b;
+      gap: 25px;
     }
 
     .logo {
-      font-size: 22px;
-      font-weight: bold;
       color: white;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
 
-    .logo span {
-      color: var(--green);
-    }
+    .logo span { color: var(--green); }
 
     nav {
       display: flex;
+      align-items: center;
       gap: 25px;
     }
 
     nav a {
-      color: white;
-      text-decoration: none;
+      color: #d4dfd9;
       font-size: 14px;
       transition: .3s;
     }
 
-    nav a:hover {
-      color: var(--green);
-    }
+    nav a:hover { color: var(--green); }
 
     .hero {
       min-height: 650px;
-      padding: 110px 8%;
       display: flex;
       align-items: center;
       background:
-        radial-gradient(circle at 80% 35%, #063d27 0, transparent 35%),
-        #050807;
+        radial-gradient(circle at 80% 40%, #064328 0, transparent 34%),
+        linear-gradient(135deg, #050807, #09140e);
     }
 
     .hero-content {
       max-width: 760px;
+      padding: 100px 0;
     }
 
     .tag {
@@ -87,55 +100,50 @@
       color: var(--green);
       border: 1px solid #087c4b;
       border-radius: 30px;
-      padding: 7px 16px;
-      font-size: 12px;
-      letter-spacing: 2px;
+      padding: 7px 15px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
       margin-bottom: 25px;
     }
 
     h1 {
-      font-size: clamp(42px, 7vw, 76px);
+      font-size: clamp(43px, 7vw, 76px);
       line-height: 1.08;
       margin-bottom: 25px;
     }
 
-    h1 span {
-      color: var(--green);
-    }
+    h1 span, .section-title span { color: var(--green); }
 
     .hero p {
       color: var(--muted);
       font-size: 17px;
       max-width: 600px;
-      margin-bottom: 35px;
+      margin-bottom: 32px;
     }
 
     .button {
       display: inline-block;
-      padding: 14px 25px;
-      border-radius: 8px;
       background: var(--green);
       color: #03130b;
-      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 7px;
       font-weight: bold;
       transition: .3s;
     }
 
     .button:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 25px #00ff8860;
+      box-shadow: 0 0 22px #00ff8860;
     }
 
     .button-outline {
+      color: var(--green);
       background: transparent;
       border: 1px solid var(--green);
-      color: var(--green);
       margin-left: 10px;
     }
 
-    section {
-      padding: 85px 8%;
-    }
+    section { padding: 90px 0; }
 
     .section-title {
       text-align: center;
@@ -143,120 +151,142 @@
     }
 
     .section-title h2 {
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
-
-    .section-title h2 span {
-      color: var(--green);
+      font-size: clamp(30px, 4vw, 40px);
+      margin-bottom: 10px;
     }
 
     .section-title p {
       color: var(--muted);
     }
 
-    .services {
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
-    .service-card {
+    .card {
       background: var(--card);
-      border: 1px solid #1b3529;
-      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
       padding: 30px;
       transition: .3s;
     }
 
-    .service-card:hover {
+    .card:hover {
       transform: translateY(-7px);
       border-color: var(--green);
     }
 
-    .service-icon {
-      font-size: 32px;
-      margin-bottom: 18px;
+    .icon {
+      font-size: 35px;
+      margin-bottom: 17px;
     }
 
-    .service-card h3 {
+    .card h3 {
       color: var(--green);
       margin-bottom: 12px;
+      font-size: 20px;
     }
 
-    .service-card p {
+    .card p {
       color: var(--muted);
       font-size: 14px;
     }
 
+    .projects { background: #080e0b; }
+
+    .project-label {
+      display: inline-block;
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 1px;
+      border: 1px solid #087c4b;
+      border-radius: 20px;
+      padding: 5px 10px;
+      margin-top: 18px;
+    }
+
     .about {
-      background: #0a100d;
+      background:
+        radial-gradient(circle at center, #092519 0, transparent 60%);
       text-align: center;
     }
 
     .about-content {
-      max-width: 800px;
+      max-width: 780px;
       margin: auto;
     }
 
     .about-content p {
       color: var(--muted);
-      margin-top: 18px;
+      margin-bottom: 18px;
     }
 
     .contact {
       text-align: center;
-      background:
-        radial-gradient(circle at center, #07351f 0, transparent 55%),
-        #050807;
+      background: #080e0b;
+    }
+
+    .contact-content {
+      max-width: 650px;
+      margin: auto;
     }
 
     .contact p {
       color: var(--muted);
-      margin: 15px auto 30px;
-      max-width: 550px;
+      margin: 15px 0 30px;
+    }
+
+    .email {
+      display: block;
+      color: var(--green);
+      margin-top: 22px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
     }
 
     footer {
-      padding: 25px 8%;
+      padding: 28px 0;
       text-align: center;
-      border-top: 1px solid #183027;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
     }
 
-    footer span {
-      color: var(--green);
-    }
+    footer span { color: var(--green); }
 
-    @media (max-width: 800px) {
-      header {
+    @media (max-width: 850px) {
+      .container { width: 90%; }
+
+      .navbar {
         flex-direction: column;
-        gap: 18px;
+        padding: 20px 0;
       }
 
       nav {
-        gap: 15px;
-        flex-wrap: wrap;
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
       }
 
-      .hero {
-        min-height: 550px;
-        padding: 80px 7%;
+      .grid { grid-template-columns: 1fr; }
+
+      .hero { min-height: 560px; }
+
+      section { padding: 70px 0; }
+    }
+
+    @media (max-width: 480px) {
+      nav a { font-size: 12px; }
+
+      .button {
+        display: block;
+        text-align: center;
+        margin: 12px 0;
       }
 
-      .services {
-        grid-template-columns: 1fr;
-      }
-
-      .button-outline {
-        margin: 12px 0 0;
-      }
-
-      section {
-        padding: 65px 7%;
-      }
+      .button-outline { margin-left: 0; }
     }
   </style>
 </head>
@@ -264,112 +294,184 @@
 <body>
 
   <header>
-    <div class="logo">FERREIRA <span>SOLUÇÕES.</span></div>
+    <div class="container navbar">
+      <a href="#inicio" class="logo">
+        FERREIRA <span>SOLUÇÕES.</span>
+      </a>
 
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+
     <section class="hero" id="inicio">
-      <div class="hero-content">
-        <div class="tag">TECNOLOGIA • INOVAÇÃO • RESULTADOS</div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="tag">TECNOLOGIA • INOVAÇÃO • RESULTADOS</div>
 
-        <h1>
-          Transformamos ideias em
-          <span>soluções digitais.</span>
-        </h1>
+          <h1>
+            Transformamos ideias em
+            <span>soluções digitais.</span>
+          </h1>
 
-        <p>
-          Criamos experiências digitais modernas para empresas
-          que desejam crescer, inovar e se destacar no mundo online.
-        </p>
+          <p>
+            Desenvolvemos experiências digitais modernas para
+            empresas que desejam crescer, inovar e se destacar
+            no mundo online.
+          </p>
 
-        <a href="#servicos" class="button">Conheça nossos serviços</a>
-        <a href="#contato" class="button button-outline">Fale conosco</a>
+          <a href="#projetos" class="button">
+            Conheça nossos projetos
+          </a>
+
+          <a href="#contato" class="button button-outline">
+            Fale conosco
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="servicos">
-      <div class="section-title">
-        <h2>Nossos <span>serviços</span></h2>
-        <p>Soluções digitais pensadas para levar seu negócio mais longe.</p>
+      <div class="container">
+        <div class="section-title">
+          <h2>Nossos <span>serviços</span></h2>
+          <p>Soluções digitais para levar seu negócio mais longe.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="icon">💻</div>
+            <h3>Criação de Sites</h3>
+            <p>
+              Sites modernos, organizados e adaptados
+              para celulares e computadores.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🚀</div>
+            <h3>Presença Digital</h3>
+            <p>
+              Apresentação profissional de empresas,
+              serviços e marcas no ambiente online.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⚙️</div>
+            <h3>Soluções Digitais</h3>
+            <p>
+              Projetos personalizados que unem
+              criatividade, tecnologia e funcionalidade.
+            </p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="services">
-        <article class="service-card">
-          <div class="service-icon">💻</div>
-          <h3>Criação de Sites</h3>
-          <p>
-            Desenvolvemos sites modernos, organizados e adaptados
-            para celulares e computadores.
-          </p>
-        </article>
+    <section class="projects" id="projetos">
+      <div class="container">
+        <div class="section-title">
+          <h2>Projetos em <span>destaque</span></h2>
+          <p>Exemplos de experiências digitais que podemos desenvolver.</p>
+        </div>
 
-        <article class="service-card">
-          <div class="service-icon">🚀</div>
-          <h3>Presença Digital</h3>
-          <p>
-            Ajudamos empresas a apresentar seus serviços de maneira
-            profissional no ambiente digital.
-          </p>
-        </article>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🍔</div>
+            <h3>Restaurante Digital</h3>
+            <p>
+              Uma vitrine online para restaurantes,
+              com cardápio, informações e contato.
+            </p>
+            <span class="project-label">PROJETO DEMONSTRATIVO</span>
+          </article>
 
-        <article class="service-card">
-          <div class="service-icon">⚙️</div>
-          <h3>Soluções Digitais</h3>
-          <p>
-            Criamos experiências e projetos digitais personalizados
-            para diferentes necessidades.
-          </p>
-        </article>
+          <article class="card">
+            <div class="icon">🚘</div>
+            <h3>Estética Automotiva</h3>
+            <p>
+              Uma apresentação moderna para serviços
+              de limpeza e cuidados automotivos.
+            </p>
+            <span class="project-label">PROJETO DEMONSTRATIVO</span>
+          </article>
+
+          <article class="card">
+            <div class="icon">👕</div>
+            <h3>Loja de Roupas</h3>
+            <p>
+              Uma vitrine digital para apresentar
+              produtos e facilitar pedidos.
+            </p>
+            <span class="project-label">PROJETO DEMONSTRATIVO</span>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="about" id="sobre">
-      <div class="about-content">
+      <div class="container about-content">
         <div class="section-title">
           <h2>Sobre a <span>Ferreira Soluções</span></h2>
         </div>
 
         <p>
-          Somos uma marca focada em tecnologia, criatividade e inovação.
-          Nosso objetivo é transformar ideias em projetos digitais
-          modernos, funcionais e acessíveis.
+          Somos uma marca focada em tecnologia,
+          criatividade e inovação.
         </p>
 
         <p>
-          Acreditamos que toda empresa pode ter uma presença digital
-          de qualidade.
+          Nosso objetivo é transformar ideias em projetos
+          digitais modernos, funcionais e acessíveis.
+        </p>
+
+        <p>
+          Acreditamos que toda empresa pode construir
+          uma presença digital de qualidade.
         </p>
       </div>
     </section>
 
     <section class="contact" id="contato">
-      <div class="section-title">
-        <h2>Vamos criar algo <span>incrível?</span></h2>
+      <div class="container contact-content">
+        <div class="section-title">
+          <h2>Vamos criar algo <span>incrível?</span></h2>
+        </div>
+
+        <p>
+          Tem uma ideia ou deseja conhecer nossos serviços?
+          Entre em contato com a Ferreira Soluções.
+        </p>
+
+        <a
+          href="mailto:contato.ferreirasolucoes2026@gmail.com"
+          class="button">
+          Enviar e-mail
+        </a>
+
+        <a
+          href="mailto:contato.ferreirasolucoes2026@gmail.com"
+          class="email">
+          contato.ferreirasolucoes2026@gmail.com
+        </a>
       </div>
-
-      <p>
-        Tem uma ideia ou deseja conhecer nossos serviços?
-        Entre em contato conosco!
-      </p>
-
-      <a
-        href="mailto:contato.ferreirasolucoes2026@gmail.com"
-        class="button">
-        Enviar e-mail
-      </a>
     </section>
+
   </main>
 
   <footer>
-    © 2026 <span>Ferreira Soluções</span> — Tecnologia e Inovação.
-    Todos os direitos reservados.
+    <div class="container">
+      © 2026 <span>Ferreira Soluções</span> — Tecnologia e Inovação.
+      Todos os direitos reservados.
+    </div>
   </footer>
 
 </body>
